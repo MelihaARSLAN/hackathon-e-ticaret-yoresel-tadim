@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+
+/* ═══════════════════════════════════════════════════════════════
+   Yöresel Tadım — Enterprise Design System (Tailwind v4 @theme)
+   Trendyol · Shopify · Amazon seviyesi token'lar
+   ═══════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ——— Color system ——— */
+  --color-brand-primary: #8b4513;
+  --color-brand-primary-hover: #6d3610;
+  --color-brand-primary-soft: #f5ebe3;
+  --color-brand-secondary: #d48b2d;
+  --color-brand-secondary-hover: #b8741f;
+  --color-brand-accent: #2d5a1b;
+  --color-brand-accent-hover: #234816;
+  --color-surface-bg: #faf6f0;
+  --color-surface-card: #fffdf8;
+  --color-surface-elevated: #ffffff;
+  --color-surface-muted: #f3ece2;
+  --color-text-primary: #1a1208;
+  --color-text-secondary: #5c4d3d;
+  --color-text-tertiary: #8a7968;
+  --color-text-inverse: #faf6f0;
+  --color-border-default: #e8dfd0;
+  --color-border-strong: #d4c4b0;
+  --color-success: #2d5a1b;
+  --color-success-soft: #e8f3e4;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef3c7;
+  --color-error: #b91c1c;
+  --color-error-soft: #fee2e2;
+  --color-info: #0369a1;
+  --color-info-soft: #e0f2fe;
+
+  /* ——— Typography ——— */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.65rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1.1;
+
+  /* ——— Spacing (8px grid) ——— */
+  --spacing-0: 0;
+  --spacing-0_5: 0.125rem;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+
+  /* ——— Radius ——— */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-full: 9999px;
+
+  /* ——— Shadows ——— */
+  --shadow-xs: 0 1px 2px rgba(26, 18, 8, 0.04);
+  --shadow-sm: 0 2px 8px rgba(26, 18, 8, 0.06);
+  --shadow-md: 0 12px 32px rgba(26, 18, 8, 0.1);
+  --shadow-lg: 0 20px 48px rgba(26, 18, 8, 0.12);
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-brand-accent) 35%, transparent);
+
+  /* ——— Breakpoints ——— */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  /* ——— Animation ——— */
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 280ms;
+  --duration-slow: 450ms;
+
+  /* ——— Z-index ——— */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-drawer: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+
+@layer base {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: ds-fade-in var(--duration-normal) var(--ease-premium) both;
+  }
+  .animate-slide-up {
+    animation: ds-slide-up var(--duration-normal) var(--ease-premium) both;
+  }
+  .animate-shimmer {
+    animation: ds-shimmer 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes ds-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ds-slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ds-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
